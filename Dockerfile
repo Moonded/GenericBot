@@ -1,19 +1,41 @@
-FROM rust:1-slim AS builder
+# Build stage
+FROM --platform=$BUILDPLATFORM rust:1-slim AS builder
+
+ARG TARGETARCH
 
 WORKDIR /app
 
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 
-RUN cargo build --release
+RUN if [ "$TARGETARCH" = "arm64" ]; then \
+    rustup target add aarch64-unknown-linux-gnu && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu && \
+    rm -rf /var/lib/apt/lists/* && \
+    cargo build --release --target aarch64-unknown-linux-gnu; \
+    else \
+    cargo build --release; \
+    fi
 
+# Runtime stage
 FROM debian:bookworm-slim
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates && \
     rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder /app/target/release/GenericBot /usr/local/bin/GenericBot
+ARG TARGETARCH
+
+COPY --from=builder /app/target/ /tmp/target/
+
+RUN if [ "$TARGETARCH" = "arm64" ]; then \
+    cp /tmp/target/aarch64-unknown-linux-gnu/release/GenericBot /usr/local/bin/GenericBot; \
+    else \
+    cp /tmp/target/release/GenericBot /usr/local/bin/GenericBot; \
+    fi && \
+    chmod +x /usr/local/bin/GenericBot && \
+    rm -rf /tmp/target
 
 WORKDIR /app
 
