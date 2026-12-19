@@ -1,9 +1,6 @@
 name: GenericBot Docker Release
 
 on:
-  release:
-    types: [published]
-
   workflow_dispatch:
     inputs:
       tag:
@@ -25,21 +22,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.ref }}
+          ref: ${{ inputs.tag }}
 
       - name: Set lowercase image name
         id: image
         run: |
           echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
-
-      - name: Set image version
-        id: version
-        run: |
-          if [ "${{ github.event_name }}" = "release" ]; then
-            echo "tag=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v3
@@ -56,7 +44,11 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ${{ steps.image.outputs.name }}:${{ steps.version.outputs.tag }}
-            ${{ steps.image.outputs.name }}:latest
+            ghcr.io/${{ github.repository }}:${{ inputs.tag }}
+            ghcr.io/${{ github.repository }}:latest
+          provenance: false
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: false
