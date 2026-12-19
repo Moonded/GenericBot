@@ -3,7 +3,7 @@
 This discord bot is my first attempt on creating a discord bot in rust.
 My personal rewrite of https://github.com/WolvenKit/lizzyfuzzy.
 
-_Note:_ AI helped me in learning rust. Code is written by myself an Generative AI assisted me in understanding Error messages and differences that I was not able to understand, coming from a Typescript background.
+_Note:_ AI helped me in learning [Rust](https://github.com/rust-lang/rust). Code is written by myself and Generative AI assisted me in understanding Error messages and differences that I was not able to understand, coming from a Typescript background.
 
 You can follow development live over at https://discord.gg/8ufkrm3Q8d.
 
