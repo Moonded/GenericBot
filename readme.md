@@ -9,15 +9,17 @@ You can follow development live over at https://discord.gg/8ufkrm3Q8d.
 
 ## Features
 
-| Feature               | State | Description                                                      |
-| --------------------- | ----- | ---------------------------------------------------------------- |
-| Leveling              | 95 %  | User leveling with Autoroles.                                    |
-| Mod Logging           | 80%   | Logging moderative actions                                       |
-| Mod Commands          | 3%    | Generall mod commands and untilities                             |
-| Voice Chat Controller | 0%    | Voice Chat on demand creation tool                               |
-| Music Bot             | 0%    | Music bot....                                                    |
-| Speech module         | 0%    | Make the bot responds randomly on partially pre defined messages |
-| Ticket System         | 0%    | External or Interal Ticket system                                |
+| Feature                       | State | Description                                                                  |
+| ----------------------------- | ----- | ---------------------------------------------------------------------------- |
+| Nexus Mods Link Bot Detection | 100%  | Detects if a message posted with a Nexusmods cointained the AI Generated Tag |
+| Discord Message Link Repost   | 100%  | Forwards a message of a link from a message                                  |
+| Leveling                      | 95 %  | User leveling with Autoroles.                                                |
+| Mod Logging                   | 80%   | Logging moderative actions                                                   |
+| Mod Commands                  | 3%    | Generall mod commands and untilities                                         |
+| Voice Chat Controller         | 0%    | Voice Chat on demand creation tool                                           |
+| Music Bot                     | 0%    | Music bot....                                                                |
+| Speech module                 | 0%    | Make the bot responds randomly on partially pre defined messages             |
+| Ticket System                 | 0%    | External or Interal Ticket system                                            |
 
 During my time in creating and expanding this bot, I will be adding or removing features of this list.
 

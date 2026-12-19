@@ -1,6 +1,5 @@
 use ::serenity::all::prelude::GatewayIntents;
 use chrono::Local;
-use dotenv::dotenv;
 use poise::serenity_prelude as serenity;
 use std::env;
 use std::sync::Arc;
@@ -58,7 +57,14 @@ async fn event_handler(framework: Framework<'_>, event: &serenity::FullEvent) ->
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
-    dotenv().ok();
+    let args: Vec<String> = env::args().collect();
+
+    if args.len() != 3 || args[1] != "---env" {
+        eprintln!("Usage: <bot> --env <path-to-env-file>");
+        std::process::exit(1);
+    }
+
+    dotenv::from_path(&args[2]).expect("Failed to load environment file");
 
     let token: String = env::var("DISCORD_TOKEN").expect("Missing DISCORD_TOKEN");
     let host: String = env::var("PS_HOST").expect("Missing PS_HOST");
