@@ -1,5 +1,4 @@
 use crate::{Error, structs::nexus::Response, structs::nexus::Tag};
-use dotenv::dotenv;
 use poise::serenity_prelude as serenity;
 use regex::Regex;
 use std::env;
@@ -23,7 +22,6 @@ pub async fn tags(event: &serenity::FullEvent, _ctx: &serenity::Context) -> Resu
                     .unwrap();
 
             if let Some(caps) = typo.captures(results[0]) {
-                dotenv().ok();
                 let request_url = format!(
                     "https://api.nexusmods.com/v3/games/{game_domain}/mods/{game_scoped_id}",
                     game_domain = &caps[1],
