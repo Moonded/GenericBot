@@ -70,9 +70,13 @@ async fn main() -> Result<(), Error> {
     let host: String = env::var("PS_HOST").expect("Missing PS_HOST");
     let user: String = env::var("PS_USER").expect("Missing PS_USER");
     let password: String = env::var("PS_PASSWORD").expect("Missing PS_PASSWORD");
+    let dbname: String = env::var("PS_DBNAME").expect("Missing PS_DBNAME");
 
     let (ps_client, connection) = tokio_postgres::connect(
-        &format!("host={} user={} password={}", host, user, password),
+        &format!(
+            "host={} user={} password={} dbname={}",
+            host, user, password, dbname
+        ),
         NoTls,
     )
     .await?;
