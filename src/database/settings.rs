@@ -15,7 +15,7 @@ pub async fn server_setup(client: &Client, guild_id: &GuildId) {
 
     client
         .execute(
-            "INSERT INTO settings (guildid, bsubServer) VALUES ($1, $2) ON CONFLICT DO NOTHING",
+            "INSERT INTO settings (guildid) VALUES ($1) ON CONFLICT DO NOTHING",
             &[&g_id, &0],
         )
         .await
