@@ -1,3 +1,4 @@
+
 # Build stage
 FROM --platform=$BUILDPLATFORM rust:1-slim AS builder
 
@@ -15,6 +16,8 @@ RUN if [ "$TARGETARCH" = "arm64" ]; then \
     gcc-aarch64-linux-gnu \
     libc6-dev-arm64-cross && \
     rm -rf /var/lib/apt/lists/* && \
+    mkdir -p .cargo && \
+    printf '[target.aarch64-unknown-linux-gnu]\nlinker = "aarch64-linux-gnu-gcc"\n' > .cargo/config.toml && \
     cargo build --release --target aarch64-unknown-linux-gnu; \
     else \
     cargo build --release; \
