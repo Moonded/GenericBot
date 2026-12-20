@@ -11,7 +11,9 @@ COPY src ./src
 RUN if [ "$TARGETARCH" = "arm64" ]; then \
     rustup target add aarch64-unknown-linux-gnu && \
     apt-get update && \
-    apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu && \
+    apt-get install -y --no-install-recommends \
+    gcc-aarch64-linux-gnu \
+    libc6-dev-arm64-cross && \
     rm -rf /var/lib/apt/lists/* && \
     cargo build --release --target aarch64-unknown-linux-gnu; \
     else \
