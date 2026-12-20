@@ -16,7 +16,7 @@ pub async fn server_setup(client: &Client, guild_id: &GuildId) {
     client
         .execute(
             "INSERT INTO settings (guildid) VALUES ($1) ON CONFLICT DO NOTHING",
-            &[&g_id, &0],
+            &[&g_id],
         )
         .await
         .expect("Couldn't insert into settings.");
